@@ -45,15 +45,26 @@ La placa es el trabajo que se entrega. Salvo petición expresa de Diego:
 
 ## Datos para la carcasa
 
-Unidades en mm. En `3d/MOUNTAIN_IN_THE_POCKET.step` el origen es la esquina inferior izquierda del rectángulo que envuelve la placa, con Z = 0 en la cara inferior e Y hacia arriba.
+Hay dos versiones del montaje, en STEP y GLB:
+
+- `3d/MOUNTAIN_IN_THE_POCKET`: buzzer en la cara superior, como en el diseño.
+- `3d/MOUNTAIN_IN_THE_POCKET_buzzer_abajo`: buzzer soldado por la cara inferior, en los mismos agujeros y con el + en el mismo pad. No requiere cambios en la PCB.
+
+Unidades en mm. El origen es la esquina inferior izquierda del rectángulo que envuelve la placa, con Z = 0 en la cara inferior e Y hacia arriba.
 
 - Contorno: 112,15 × 70,8. No es un rectángulo: la zona de los displays sobresale por arriba y por abajo.
 - Altura máxima: Z = 18,6 (choque L3). Le siguen el conector J1 (15,4), el buzzer (11,0), los jumpers (10,1) y L2 (10,0). La cara de los displays está a 9,4, **más baja que todos ellos**.
+- Con el buzzer abajo, este baja hasta Z = -9,5 (separadores de 10 como mínimo) y sus pines asoman 2,9 por la cara superior. El grosor total pasa de 23,5 a 28,1, porque la altura máxima la sigue marcando L3.
+- El USB-C del ESP32 queda centrado en X = 43,0, con la boca en Y = 13,4 y entre Z = 5,1 y 8,5. Está 13,4 por dentro del borde de la placa.
 - Pulsadores SW1 y SW2: hasta Z = 5,4. Necesitan prolongador para accionarse desde fuera.
-- Por debajo: los pines del ESP32 bajan hasta Z = -4,9. Dejar al menos 5,5 bajo la placa.
+- Por debajo, con el buzzer arriba: los pines del ESP32 bajan hasta Z = -4,9. Dejar al menos 5,5 bajo la placa.
 - La palanca de S3 sobresale 1,9 por el lado izquierdo (X = -1,9).
 - **S1 y S2 no tienen modelo 3D**: los módulos SEN0137 y SEN0251 no aparecen en el STEP. Hay que medirlos y reservarles espacio y ventilación.
 - El barómetro y el sensor de humedad necesitan aberturas, y la LDR, entrada de luz. No poner metal junto a la antena del ESP32.
+
+### Orientación de los displays
+
+Se leen con la placa en vertical, con el conector J1 y el interruptor S3 arriba y los displays abajo (girar 90° en sentido horario la vista superior de KiCad). De izquierda a derecha: D5 (DIG0), D7 (DIG1), D6 (DIG2) y D8 (DIG3), con el punto decimal abajo a la derecha. Ver `img/orientacion-displays.png`.
 
 ### Agujeros de montaje
 
@@ -91,6 +102,7 @@ kicad-cli pcb render --side top --perspective --rotate 310,0,30 --zoom 0.8 \
   -o perspectiva.png MOUNTAIN_IN_THE_POCKET.kicad_pcb
 # perspectiva-trasera: --rotate 320,0,200
 
+# No lanzar dos exportaciones STEP a la vez en la misma carpeta: comparten archivo temporal
 kicad-cli pcb export step --user-origin 58.25x99mm --no-dnp \
   --include-pads --include-silkscreen --include-soldermask \
   -o MOUNTAIN_IN_THE_POCKET.step MOUNTAIN_IN_THE_POCKET.kicad_pcb
@@ -98,14 +110,15 @@ kicad-cli pcb export step --user-origin 58.25x99mm --no-dnp \
 
 Estilo de los renders: el de los proyectos de diegolop.es, con raytracing de KiCad, fondo transparente y sombra.
 
-Antes de exportar, corregir **en la copia** tres modelos 3D cuya ruta es solo un nombre de archivo:
+Antes de exportar, corregir **en la copia** estos modelos 3D:
 
 - IC1 y LS1: copiar `AZ1117CH-3.3TRG1.stp` y `CEM-1205-IC.stp` desde `componentes/` a la raíz del proyecto.
+- UC1: `ESP32Wroom4.STEP` lleva micro USB y la placa real es USB-C. Quitar el componente `Micro_USB-B_Female_5Pin_SMD` y añadir `Connector_USB.3dshapes/USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal.step` a la huella, con offset (0,04, 5,08, 3,55). Es un conector genérico.
 - SW1 y SW2: `TL3305AF160QG.stp` contiene otra pieza, un interruptor deslizante mucho mayor. Usar `${KICAD10_3DMODEL_DIR}/Button_Switch_SMD.3dshapes/SW_SPST_TL3305A.step`.
 
 ## Discrepancias conocidas (sin corregir)
 
 - D2 (LED verde) y R7 (3k) están en el esquema y en la BOM, pero no en la PCB.
 - R11 es de 27k en el esquema y de 25,5k en `doc/boom/BOOM7.csv`.
-- LS1 es CEM-1205-IC en la PCB y MCKPX-G1205A-3700 en la BOM. El modelo 3D es el del CEM-1205-IC.
+- LS1 es CEM-1205-IC en la PCB y MCKPX-G1205A-3700 en la BOM. El modelo 3D es el del CEM-1205-IC (Ø 12 × 9,5). Los dos son de Ø 12, pero falta confirmar la altura del MCKPX.
 - DRC: sin errores ni conexiones pendientes. Hay avisos, sobre todo de librerías y serigrafía.
