@@ -26,7 +26,7 @@ La placa es el trabajo que se entrega. Salvo petición expresa de Diego:
 | `PCB_V01/.../jlcpcb/` | Gerbers, BOM y CPL de fabricación | **No** |
 | `doc/` | BOM, datasheets, planos y diagrama de bloques | Solo si se pide |
 | `img/` | Renders, layout y esquema en PNG | Sí, generado |
-| `3d/` | Placa montada y tornillería para diseñar la carcasa | Sí, generado |
+| `3d/` | Ensamblaje completo, placa, carcasa para imprimir, tornillería usada y renders. Ver `3d/README.md` | Sí, generado |
 
 ## Hardware
 
@@ -45,10 +45,10 @@ La placa es el trabajo que se entrega. Salvo petición expresa de Diego:
 
 ## Datos para la carcasa
 
-Hay dos versiones del montaje, en STEP y GLB:
+La carcasa usa la placa con el buzzer por debajo, en STEP y GLB:
 
-- `3d/MOUNTAIN_IN_THE_POCKET`: buzzer en la cara superior, como en el diseño.
-- `3d/MOUNTAIN_IN_THE_POCKET_buzzer_abajo`: buzzer soldado por la cara inferior, en los mismos agujeros y con el + en el mismo pad. No requiere cambios en la PCB.
+- `3d/ensamblaje/MOUNTAIN_IN_THE_POCKET_montado.glb`: placa y carcasa montadas, con sus colores.
+- `3d/pcb/MOUNTAIN_IN_THE_POCKET_buzzer_abajo`: buzzer soldado por la cara inferior, en los mismos agujeros y con el + en el mismo pad. No requiere cambios en la PCB.
 
 Unidades en mm. El origen es la esquina inferior izquierda del rectángulo que envuelve la placa, con Z = 0 en la cara inferior e Y hacia arriba.
 
