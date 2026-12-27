@@ -3,7 +3,7 @@
 | Carpeta | Contenido |
 |---|---|
 | `ensamblaje/` | Todo montado y con sus colores (GLB). Los displays marcan 3126 |
-| `pcb/` | Placa con componentes y el buzzer por debajo, como la usa la carcasa (STEP y GLB) |
+| `pcb/` | Placa con componentes y el buzzer por debajo, como la usa la carcasa (STEP y GLB), y 4 fotos de la placa |
 | `carcasa/stl/` | Las 8 piezas para imprimir, una por archivo |
 | `carcasa/bambu-p1s/` | Las mismas piezas repartidas en 3 placas para la Bambu Lab P1S |
 | `tornilleria/` | Solo lo que lleva el montaje: M3x6, M3x8 e inserto M3 |
