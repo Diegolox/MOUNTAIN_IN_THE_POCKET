@@ -4,7 +4,7 @@ Sacados de una copia de los archivos de KiCad de `PCB_V01/` (rev. V01, 10/11/202
 
 | Archivo | Contenido |
 |---|---|
-| `00-planos-completos.pdf` | Todos los planos en un solo PDF |
+| `planos-completos.pdf` | Todos los planos en un solo PDF |
 | `01-esquema.pdf` | Esquema eléctrico |
 | `02-cotas-y-agujeros.pdf` | Contorno acotado y posición de los 4 agujeros de fijación |
 | `03-montaje-superior.pdf` | Posición de los componentes y los que no se montan (R9 y R10) |

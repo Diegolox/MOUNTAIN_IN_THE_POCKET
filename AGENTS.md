@@ -27,7 +27,7 @@ La placa es el trabajo que se entrega. Salvo petición expresa de Diego:
 | `doc/` | BOM, datasheets, planos y diagrama de bloques | Solo si se pide |
 | `img/` | Renders, layout y esquema en PNG | Sí, generado |
 | `3d/` | Ensamblaje completo, placa, carcasa para imprimir, tornillería usada y renders. Ver `3d/README.md` | Sí, generado |
-| `planos/` | Planos de la placa en PDF: esquema, cotas, montaje, capas y taladros. Ver `planos/README.md` | Sí, generado |
+| `doc/planos/` | Planos de la placa en PDF: esquema, cotas, montaje, capas y taladros. Ver `doc/planos/README.md` | Sí, generado |
 
 ## Hardware
 
