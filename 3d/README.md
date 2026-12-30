@@ -5,6 +5,7 @@
 | `ensamblaje/` | Todo montado y con sus colores (GLB). Los displays marcan 3126 |
 | `pcb/` | Placa con componentes y el buzzer por debajo, como la usa la carcasa (STEP y GLB), y 4 fotos de la placa |
 | `carcasa/montana/` | Versión montaña: las 8 piezas en STL y 3 placas para la Bambu Lab P1S. `soporte_ldr_pinza.stl` es un soporte alternativo, atornillado y sin pegamento |
+| `carcasa/montana-cuadrada/` | Versión montaña con contorno cuadrado y puerta para el USB: STL, 3 placas y su propio README |
 | `carcasa/mochila/` | Versión mochila: STL, 4 placas de un color, etiqueta de rescate y su propio README |
 | `tornilleria/` | Solo lo que lleva el montaje: M3x6, M3x8 e inserto M3 |
 | `renders/` | Imágenes de la carcasa |
